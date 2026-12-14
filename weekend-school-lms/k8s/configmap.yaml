@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: weekend-school-config
+  namespace: weekend-school
+data:
+  NODE_ENV: production
+  HOST: 0.0.0.0
+  PORT: "4000"
+  DATABASE_PATH: /var/lib/weekend-school-lms/weekend-school.db
+  UPLOADS_DIRECTORY: /var/lib/weekend-school-lms/uploads
+  BACKUP_DIRECTORY: /var/lib/weekend-school-lms/backups
+  FRONTEND_URL: https://lms.example.com
+  FRONTEND_ORIGINS: https://lms.example.com

@@ -1,0 +1,64 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: weekend-school-drive-backup
+  namespace: weekend-school
+spec:
+  schedule: "15 2 * * *"
+  timeZone: Etc/UTC
+  suspend: true
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      template:
+        spec:
+          automountServiceAccountToken: false
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 1000
+            runAsGroup: 1000
+            fsGroup: 1000
+            seccompProfile:
+              type: RuntimeDefault
+          restartPolicy: OnFailure
+          containers:
+            - name: backup
+              image: weekend-school-lms:local
+              imagePullPolicy: Never
+              command:
+                - node
+                - server/backup-google-drive.js
+              envFrom:
+                - configMapRef:
+                    name: weekend-school-config
+                - secretRef:
+                    name: weekend-school-drive-backup-secrets
+              volumeMounts:
+                - name: app-data
+                  mountPath: /var/lib/weekend-school-lms
+                - name: tmp
+                  mountPath: /tmp
+              resources:
+                requests:
+                  cpu: 100m
+                  memory: 128Mi
+                limits:
+                  cpu: "1"
+                  memory: 512Mi
+              securityContext:
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                capabilities:
+                  drop:
+                    - ALL
+          volumes:
+            - name: app-data
+              persistentVolumeClaim:
+                claimName: weekend-school-data
+            - name: tmp
+              emptyDir:
+                medium: Memory
+                sizeLimit: 64Mi

@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: weekend-school
+  namespace: weekend-school
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: weekend-school
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
+      protocol: TCP

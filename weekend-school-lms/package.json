@@ -1,0 +1,31 @@
+{
+  "name": "weekend-school-lms",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "NODE_ENV=development node --env-file-if-exists=.env --watch server/server.js",
+    "start": "NODE_ENV=production node server/server.js",
+    "seed:demo": "node server/seed-demo-data.js",
+    "backup:database": "node server/backup-database.js",
+    "backup:drive": "node server/backup-google-drive.js",
+    "restore:drive": "node server/restore-google-drive-backup.js",
+    "frontend": "npm --prefix frontend run dev",
+    "build": "npm --prefix frontend run build",
+    "test:frontend": "npm --prefix frontend run test",
+    "test:backend": "node --test server/*.test.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "better-sqlite3": "^11.10.0",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "csv-parse": "^7.0.3",
+    "express": "^5.1.0",
+    "express-rate-limit": "^8.2.1",
+    "file-type": "^21.3.2",
+    "google-auth-library": "^10.9.1",
+    "helmet": "^8.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^2.5.0"
+  }
+}
